@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffee Club — order ahead, pick it up warm</title>
+<meta name="description" content="Coffee Club: handmade coffee, fresh bakes and a quiet room. Order ahead for pickup or book a table. Open 7:30 to 16:30.">
+<meta name="theme-color" content="#170f08">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='19' fill='%23170f08'/><text x='20' y='28' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23e8b65f'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Mulish:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================ intro (first visit only) ============================
+     A short, honest loading sequence: a bean drops, becomes a pool of coffee that
+     rises to fill the screen, then drains away to uncover the site once it is
+     actually ready (fonts + the shop/menu/reviews fetch below). It runs once per
+     browser tab (sessionStorage) and is skipped completely for reduced-motion and
+     no-JS visitors — see js/intro.js for the timing. -->
+<noscript><style>#intro{display:none}</style></noscript>
+<div class="intro" id="intro" role="presentation" aria-hidden="true">
+  <svg class="intro__wave" id="introWave" preserveAspectRatio="none" aria-hidden="true">
+    <path id="introSheen" class="intro__sheen" fill="none"/>
+    <path id="introFill" class="intro__fill"/>
+  </svg>
+  <div class="intro__bean" id="introBean" aria-hidden="true"></div>
+  <div class="intro__word" id="introWord">
+    <span class="intro__mark">C</span>
+    <span class="intro__name" id="introName"></span>
+    <span class="intro__tag">Your coffee, waiting for you.</span>
+  </div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+
+  // Skip entirely: already seen this tab session, or the visitor asked for less motion.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = (() => { try { return sessionStorage.getItem('cc.intro.seen') === '1'; } catch (e) { return false; } })();
+  if (reduced || seen) { intro.hidden = true; return; }
+  try { sessionStorage.setItem('cc.intro.seen', '1'); } catch (e) { /* private mode */ }
+
+  document.documentElement.classList.add('intro-active');
+
+  // Spell the wordmark out of separate letters so it can rise into view one at a time.
+  const nameEl = document.getElementById('introName');
+  'Coffee Club'.split('').forEach((ch) => {
+    const wrap = document.createElement('span');
+    wrap.className = 'ch';
+    const inner = document.createElement('span');
+    inner.textContent = ch === ' ' ? '\u00a0' : ch;
+    wrap.appendChild(inner);
+    nameEl.appendChild(wrap);
+  });
+
+  window.__introReady = window.__introReady || { done: false, ok: true };
+  window.addEventListener('cc:ready', (e) => {
+    window.__introReady.done = true;
+    window.__introReady.ok = !!(e.detail && e.detail.ok);
+  }, { once: true });
+
+  // Load intro.js only now: it owns the wave animation and the finish sequence.
+  const s = document.createElement('script');
+  s.src = 'js/intro.js';
+  document.body.appendChild(s);
+})();
+</script>
+
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<!-- ============================ header ============================ -->
+<header class="head" id="head">
+  <div class="shell head__in">
+    <a class="brand" href="#top" aria-label="Coffee Club, back to top">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1"></circle>
+        <text x="20" y="28.5" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-size="23" fill="currentColor">C</text>
+      </svg>
+      <span class="brand__name">Coffee Club</span>
+    </a>
+
+    <nav class="head__nav" aria-label="Sections">
+      <a href="#menu">Menu</a>
+      <a href="#book">Book a table</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#find">Find us</a>
+    </nav>
+
+    <button class="bagbtn" id="bagBtn" type="button" aria-expanded="false" aria-controls="bag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M5.5 8h13l-1 11.2a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5.5 8Z"></path>
+        <path d="M9 8V6.4A3 3 0 0 1 12 3.4a3 3 0 0 1 3 3V8"></path>
+      </svg>
+      <span>Bag</span>
+      <span class="bagbtn__n" id="bagCount" aria-live="polite">0</span>
+    </button>
+
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobnav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="mobnav" id="mobnav" aria-label="Sections">
+    <a href="#menu">Menu</a>
+    <a href="#book">Book a table</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#find">Find us</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============================ hero ============================ -->
+<section class="hero">
+  <div class="shell hero__in">
+    <div class="hero__copy">
+      <p class="status" id="status" data-state="loading">
+        <span class="status__dot" aria-hidden="true"></span>
+        <span id="statusText">Checking today&rsquo;s hours</span>
+      </p>
+
+      <h1 class="hero__title">Your coffee,<br>waiting for you.</h1>
+
+      <p class="hero__lead">
+        Pick what you want, choose a time, and walk straight to the counter.
+        We start making it twelve minutes before you arrive.
+      </p>
+
+      <div class="hero__act">
+        <a class="btn btn--gold" href="#menu">See the menu</a>
+        <a class="btn btn--quiet" href="#book">Book a table</a>
+      </div>
+
+      <dl class="hero__facts">
+        <div><dt>Today</dt><dd id="heroHours">&mdash;</dd></div>
+        <div><dt>Pickup in</dt><dd>about 12 min</dd></div>
+        <div><dt>Where</dt><dd id="heroAddr">&mdash;</dd></div>
+      </dl>
+    </div>
+
+      <figure class="hero__shot hero__scene" id="heroScene" aria-hidden="true">
+        <div class="hero__can" id="heroCan">
+          <span class="bean-float" style="left:7.3%;top:29.5%;width:14.2%;--dur:7.4s;--delay:-1.2s;--amp:9px;--rot:6deg">
+            <img src="images/hero-bean1.webp" alt="" loading="lazy">
+          </span>
+          <span class="bean-float" style="left:63.1%;top:10.9%;width:11.1%;--dur:8.6s;--delay:-3.6s;--amp:7px;--rot:-5deg">
+            <img src="images/hero-bean3.webp" alt="" loading="lazy">
+          </span>
+          <span class="bean-float" style="left:26.3%;top:10.5%;width:7%;--dur:6.4s;--delay:-.8s;--amp:6px;--rot:8deg">
+            <img src="images/hero-bean4.webp" alt="" loading="lazy">
+          </span>
+          <span class="bean-float" style="left:71.7%;top:40.9%;width:10.7%;--dur:9.2s;--delay:-4.9s;--amp:8px;--rot:-6deg">
+            <img src="images/hero-bean2.webp" alt="" loading="lazy">
+          </span>
+          <span class="bean-float bean-float--soft" style="left:15.5%;top:58.4%;width:6.1%;--dur:10.5s;--delay:-2.4s;--amp:6px;--rot:5deg">
+            <img src="images/hero-bean5.webp" alt="" loading="lazy">
+          </span>
+          <img class="can__img" src="images/hero-can.webp" alt="Sugar-free premium Americano coffee can" loading="eager" fetchpriority="high">
+          <span class="can__shine" aria-hidden="true"></span>
+        </div>
+        <div class="scene__grain" aria-hidden="true"></div>
+      <figcaption>14 Mill Lane &mdash; the green door</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ menu ============================ -->
+<section class="band" id="menu">
+  <div class="shell">
+    <div class="band__head">
+      <h2>Today&rsquo;s menu</h2>
+      <p>Everything is made to order. Anything we have run out of is marked, and you cannot add it to your bag.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs">
+      <button role="tab" aria-selected="true" data-filter="all">Everything</button>
+    </div>
+
+    <ul class="grid" id="grid" aria-live="polite">
+      <li class="skel"></li><li class="skel"></li><li class="skel"></li><li class="skel"></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ book a table ============================ -->
+<section class="band band--sage" id="book">
+  <div class="shell book">
+    <div class="book__copy">
+      <h2>Book a table</h2>
+      <p>
+        Up to ten people. We hold the table for fifteen minutes past your time,
+        then it goes back in the pool. No deposit, no card needed.
+      </p>
+      <ul class="ticks">
+        <li>Laptops welcome before 11:00 and after 14:00</li>
+        <li>Two high chairs, step-free entrance</li>
+        <li>Cancel any time with your reference number</li>
+      </ul>
+    </div>
+
+    <form class="card form" id="bookForm" novalidate>
+      <div class="row">
+        <label class="field">
+          <span>Your name</span>
+          <input name="name" type="text" autocomplete="name" required>
+          <em class="err" data-err="name"></em>
+        </label>
+        <label class="field">
+          <span>Phone</span>
+          <input name="phone" type="tel" autocomplete="tel" placeholder="+92 300 0000000" required>
+          <em class="err" data-err="phone"></em>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <span>Date</span>
+          <input name="date" type="date" id="bookDate" required>
+          <em class="err" data-err="date"></em>
+        </label>
+        <label class="field">
+          <span>People</span>
+          <select name="guests" id="bookGuests"></select>
+          <em class="err" data-err="guests"></em>
+        </label>
+      </div>
+
+      <fieldset class="field">
+        <legend>Time</legend>
+        <div class="slots" id="bookSlots" role="radiogroup" aria-label="Available times">
+          <p class="hint">Choose a date to see free times.</p>
+        </div>
+        <em class="err" data-err="time"></em>
+      </fieldset>
+
+      <label class="field">
+        <span>Anything we should know <i>(optional)</i></span>
+        <textarea name="note" rows="2" placeholder="Birthday, pram, quiet corner&hellip;"></textarea>
+      </label>
+
+      <button class="btn btn--gold btn--wide" type="submit">Hold my table</button>
+      <output class="result" id="bookResult" aria-live="polite"></output>
+    </form>
+  </div>
+</section>
+
+<!-- ============================ reviews ============================ -->
+<section class="band" id="reviews">
+  <div class="shell">
+    <div class="band__head">
+      <h2>What regulars say</h2>
+      <p id="reviewAvg">&mdash;</p>
+    </div>
+    <ul class="quotes" id="quotes"></ul>
+  </div>
+</section>
+
+<!-- ============================ find us ============================ -->
+<section class="band band--dark" id="find">
+  <div class="shell find">
+    <div>
+      <h2>Find us</h2>
+      <address id="findAddr">&mdash;</address>
+      <p class="find__phone"><a id="findPhone" href="#">&mdash;</a></p>
+      <p class="find__note">Two minutes from the bus stop on Mill Lane. Bike racks outside the door.</p>
+    </div>
+
+    <table class="hours">
+      <caption>Opening hours</caption>
+      <tbody id="hoursBody"></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ footer ============================ -->
+<footer class="foot">
+  <div class="shell foot__in">
+    <div class="foot__sign">
+      <span class="brand__name">Coffee Club</span>
+      <p>Handmade coffee and fresh bakes, seven thirty until half four.</p>
+    </div>
+
+    <form class="sub" id="subForm" novalidate>
+      <label for="subEmail">Get $2 off your first order</label>
+      <p class="sub__note">One email a month: new bakes, closures, nothing else.</p>
+      <div class="sub__row">
+        <input id="subEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn--gold" type="submit">Send my code</button>
+      </div>
+      <output class="result" id="subResult" aria-live="polite"></output>
+    </form>
+  </div>
+
+  <div class="shell foot__base">
+    <span>&copy; 2026 Coffee Club</span>
+    <a href="admin.html">Staff</a>
+  </div>
+</footer>
+
+<!-- ============================ bag ============================ -->
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="bag" id="bag" aria-label="Your bag" aria-hidden="true">
+  <header class="bag__top">
+    <h2>Your bag</h2>
+    <button class="x" id="bagClose" type="button" aria-label="Close bag">&times;</button>
+  </header>
+
+  <ul class="bag__list" id="bagList"></ul>
+
+  <div class="bag__foot" id="bagFoot" hidden>
+    <label class="promo">
+      <span>Discount code</span>
+      <span class="promo__row">
+        <input id="promoInput" type="text" placeholder="FIRSTCUP" autocomplete="off">
+        <button class="btn btn--quiet btn--tiny" id="promoBtn" type="button">Apply</button>
+      </span>
+      <em class="err" id="promoErr"></em>
+    </label>
+
+    <dl class="totals" id="totals"></dl>
+
+    <form class="form form--tight" id="orderForm" novalidate>
+      <label class="field">
+        <span>Name for the order</span>
+        <input name="name" type="text" autocomplete="name" required>
+        <em class="err" data-err="name"></em>
+      </label>
+      <label class="field">
+        <span>Phone</span>
+        <input name="phone" type="tel" autocomplete="tel" required>
+        <em class="err" data-err="phone"></em>
+      </label>
+      <label class="field">
+        <span>Pick it up at</span>
+        <select name="pickupAt" id="pickupAt"></select>
+        <em class="err" data-err="pickupAt"></em>
+      </label>
+      <button class="btn btn--gold btn--wide" type="submit" id="placeBtn">Place order</button>
+      <em class="err" data-err="shop"></em>
+    </form>
+  </div>
+
+  <p class="bag__empty" id="bagEmpty">Nothing in the bag yet. Add something from the menu and it shows up here.</p>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

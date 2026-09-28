@@ -1,0 +1,129 @@
+{
+  "products": [
+    {
+      "slug": "cappuccino",
+      "name": "Cappuccino",
+      "description": "Espresso with steamed milk, poured with a heart of foam on top.",
+      "price": 3.3,
+      "category": "coffee",
+      "image": "product-images/cappuccino.webp",
+      "alt": "Cappuccino with latte art in a Coffee Club cup",
+      "badge": "Most ordered",
+      "available": true
+    },
+    {
+      "slug": "iced-coffee",
+      "name": "Iced Coffee",
+      "description": "Espresso and milk poured over ice, marbled and cold.",
+      "price": 4.2,
+      "category": "cold-drinks",
+      "image": "product-images/iced-coffee.webp",
+      "alt": "Iced coffee in a tall glass with coffee beans around it",
+      "badge": null,
+      "available": true
+    },
+    {
+      "slug": "caramel-macchiato",
+      "name": "Caramel Macchiato",
+      "description": "Espresso marked into vanilla milk, finished with a caramel drizzle.",
+      "price": 4.6,
+      "category": "cold-drinks",
+      "image": "product-images/caramel-macchiato.webp",
+      "alt": "Iced caramel macchiato with caramel drizzle in a tall glass",
+      "badge": null,
+      "available": true
+    },
+    {
+      "slug": "iced-mocha",
+      "name": "Iced Mocha",
+      "description": "Espresso, chocolate and cold milk, topped with whipped cream.",
+      "price": 4.5,
+      "category": "cold-drinks",
+      "image": "product-images/iced-mocha.webp",
+      "alt": "Iced mocha topped with whipped cream and chocolate drizzle",
+      "badge": null,
+      "available": true
+    },
+    {
+      "slug": "mocha-frappe",
+      "name": "Mocha Frappé",
+      "description": "Blended cold coffee and chocolate, finished with whipped cream.",
+      "price": 4.9,
+      "category": "cold-drinks",
+      "image": "product-images/mocha-frappe.webp",
+      "alt": "Mocha frappe in a to-go cup with whipped cream and chocolate drizzle",
+      "badge": null,
+      "available": true
+    },
+    {
+      "slug": "sandwich",
+      "name": "Grilled Chicken Sandwich",
+      "description": "Grilled chicken, melted cheese and fresh vegetables on toasted bread.",
+      "price": 5.5,
+      "category": "sandwiches",
+      "image": "product-images/sandwich.webp",
+      "alt": "Grilled chicken sandwich sliced in half, served with fries",
+      "badge": null,
+      "available": true
+    },
+    {
+      "slug": "pain-au-chocolat",
+      "name": "Pain au Chocolat",
+      "description": "Laminated pastry wrapped around a rich dark chocolate filling.",
+      "price": 3.95,
+      "category": "pastries",
+      "image": "product-images/pain-au-chocolat.webp",
+      "alt": "Pain au chocolat with molten chocolate filling",
+      "badge": null,
+      "available": true
+    },
+    {
+      "slug": "mexican-hot-chocolate",
+      "name": "Mexican Hot Chocolate",
+      "description": "Rich dark chocolate with cinnamon and a pinch of chili, topped with cream.",
+      "price": 4.75,
+      "category": "coffee",
+      "image": "product-images/mexican-hot-chocolate.webp",
+      "alt": "Mexican hot chocolate topped with whipped cream and a cinnamon stick",
+      "badge": null,
+      "available": true
+    },
+    {
+      "slug": "pumpkin-spice-latte",
+      "name": "Pumpkin Spice Latte",
+      "description": "Espresso with pumpkin spice and steamed milk, finished with cinnamon cream.",
+      "price": 4.9,
+      "category": "coffee",
+      "image": "product-images/pumpkin-spice-latte.webp",
+      "alt": "Pumpkin spice latte topped with whipped cream and cinnamon",
+      "badge": null,
+      "available": true
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Hira M.",
+      "rating": 5,
+      "text": "I order on the way and it is on the counter when I walk in. The flat white has not been wrong once.",
+      "date": "2026-08-14"
+    },
+    {
+      "name": "Daniyal R.",
+      "rating": 5,
+      "text": "Quiet in the mornings, plenty of plug sockets, and nobody rushes you out. I get more done here than at my desk.",
+      "date": "2026-07-30"
+    },
+    {
+      "name": "Ayesha K.",
+      "rating": 4,
+      "text": "The croissants sell out by eleven, so go early. Worth the trip for the cheesecake alone.",
+      "date": "2026-07-02"
+    },
+    {
+      "name": "Tom W.",
+      "rating": 5,
+      "text": "Booked a table for six for a birthday. They set it up, no fuss, no deposit drama.",
+      "date": "2026-06-18"
+    }
+  ]
+}

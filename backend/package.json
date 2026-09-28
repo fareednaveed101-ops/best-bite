@@ -1,0 +1,22 @@
+{
+  "name": "coffee-club-backend",
+  "version": "1.0.0",
+  "description": "REST API for the Coffee Club website \u2014 menu, orders, table reservations, reviews.",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.23.0"
+  }
+}
