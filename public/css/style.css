@@ -265,6 +265,13 @@ h3{font-weight:400;font-size:1.22rem;line-height:1.25;letter-spacing:-.01em}
 .band--dark{background:var(--roast-2)}
 .band__head{max-width:56ch;margin-bottom:clamp(2rem,4vw,3rem)}
 .band__head p{margin-top:.8rem;color:var(--cream-dim)}
+.menu-page-link{color:var(--honey);text-decoration:underline;text-underline-offset:.2em}
+.menu-page-link:hover{color:var(--cream)}
+.menu-index{display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;margin:1.5rem 0 2.5rem}
+.menu-section{margin:2.5rem 0}
+.menu-section{scroll-margin-top:5.5rem}
+.menu-section h2{margin-bottom:1rem}
+@media (max-width:860px){.menu-nav{display:flex;gap:1rem}}
 
 /* ---------------------------------------------------------- tabs */
 .tabs{display:flex;gap:.5rem;margin-bottom:1.8rem;flex-wrap:wrap}

@@ -72,7 +72,7 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'No such endpoint.' 
 if (existsSync(FRONTEND)) {
   installSeoRoutes(app, FRONTEND);
   app.use(express.static(FRONTEND, { extensions: ['html'] }));
-  app.get('*', (req, res) => res.sendFile(join(FRONTEND, 'index.html')));
+  app.get('*', (req, res) => res.status(404).type('text/plain').send('Page not found.'));
 }
 
 /** One error shape for the whole API: { error, field? } */
