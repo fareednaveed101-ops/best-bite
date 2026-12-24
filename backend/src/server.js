@@ -19,6 +19,7 @@ import reservations from './routes/reservations.js';
 import admin from './routes/admin.js';
 import { Invalid } from './validate.js';
 import { initDatabase, pool, query } from './database.js';
+import { installSeoRoutes } from './seo.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 4000;
@@ -69,6 +70,7 @@ app.use('/api/admin', admin);
 app.use('/api', (req, res) => res.status(404).json({ error: 'No such endpoint.' }));
 
 if (existsSync(FRONTEND)) {
+  installSeoRoutes(app, FRONTEND);
   app.use(express.static(FRONTEND, { extensions: ['html'] }));
   app.get('*', (req, res) => res.sendFile(join(FRONTEND, 'index.html')));
 }
