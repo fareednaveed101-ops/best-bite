@@ -1,50 +1,70 @@
-# Coffee Club SEO
+# Coffee Club SEO work plan
 
-## Included
+Site: https://coffeeclub-seven.vercel.app/
+Review date: 25 December 2026
+All implementation uses existing hosting and free tools. No paid subscriptions or ads were purchased.
 
-- Descriptive homepage title, description and heading
-- Canonical URL, social sharing metadata and WebSite structured data
-- Menu text rendered in the homepage HTML from the current product database
-- Sitemap and robots.txt routes
-- A separate, linked menu page at /menu, rendered from the current product database
-- Menu structured data and a stable PNG favicon
-- Unknown page URLs return 404
+## Completed implementation
 
-The default site origin is https://coffeeclub-seven.vercel.app. Set the SITE_URL environment variable to the preferred full origin if the site moves to a custom domain.
+- [x] Descriptive homepage title, description and main heading
+- [x] Render menu items in the initial HTML
+- [x] Separate crawlable /menu page with categories and prices
+- [x] Add /coffee-pickup and /book-a-table service guides
+- [x] Link the menu and service guides from the homepage
+- [x] Unique titles, descriptions and canonical URLs for service pages
+- [x] Sitemap includes all four public pages
+- [x] Robots instructions and sitemap location
+- [x] Structured data for website, menu and service breadcrumbs
+- [x] Social sharing metadata and favicon
+- [x] Optimized homepage hero image and lazy-loaded menu images
+- [x] Missing page handling and /index.html redirect
 
-If the menu database is unavailable, the homepage remains available with its existing client-side loading behavior.
+## Ranking observations
 
-## After deployment
+Two browser passes on 25 December 2026. Google displayed Faisalabad, Pakistan as its IP location. Searches used English and the Pakistan country parameter. Results vary by location, time, device and Google layout. The review covers linked organic headings on the first four result pages; it does not establish a universal numerical rank.
 
-1. Open Google Search Console and add the site as a property.
-2. Complete Google's ownership verification for the property.
-3. Submit https://coffeeclub-seven.vercel.app/sitemap.xml under Sitemaps, or use the corresponding URL for the custom domain. The sitemap includes the homepage and /menu.
-4. Use URL Inspection on the homepage and request indexing when available.
-5. Review search queries, clicks and impressions over the following weeks.
-
-## Ongoing review
-
-- Check the Search Console Pages and Sitemaps reports after a deployment.
-- Review search queries and clicks weekly once data is available.
-- Check mobile performance with PageSpeed Insights. The free public API can rate limit requests.
-- Keep menu descriptions, prices and availability accurate in the existing menu editor.
-- Request indexing for a new or substantially updated URL when Search Console permits it.
-
-## Search topics
-
-| Page | Main topic | Related searches to review in Search Console |
+| Query | Pass 1 | Pass 2 |
 | --- | --- | --- |
-| / | Coffee Club | Coffee Club pickup, Coffee Club table booking |
-| /menu | Coffee Club menu | Coffee menu, cappuccino menu, iced coffee menu |
+| coffee website | Not found on pages 1–4 | Not found on pages 1–4 |
+| coffee Pakistan | Not found on pages 1–3; page 4 timed out | Not found on pages 1–4 |
+| coffee Faisalabad | Not found on pages 1–4 | Not found on pages 1–4 |
+| coffee club Faisalabad | Not found on pages 1–4 | Not found on pages 1–4 |
+| Coffee Club coffeeclub-seven.vercel.app | Homepage and menu on page 1 | Homepage and menu on page 1 |
 
-These are proposed topics based on the page content. Search Console query data can guide future changes when it becomes available. Search volumes have not been verified.
+The domain-containing query is a navigational check, not evidence of ranking for general coffee searches. Search results are not a substitute for Search Console performance data.
 
-## Owner information
+## Search research and page mapping
 
-Confirm the real business name, location, phone, opening hours and currency before adding local business information. If this is a demo, keep it described as a demo. Google Business Profile is an option only for an eligible real business.
+Observed for coffee website: [Costa Coffee](https://www.costacoffee.pk/), [Coffee Bean Pakistan](https://www.coffeebean.pk/) and [Second Cup](https://secondcup.pk/). For coffee Faisalabad, results included [Tripadvisor](https://www.tripadvisor.com/Restaurants-g304030-c8-Faisalabad_Punjab_Province.html) and [Foodpanda](https://www.foodpanda.pk/city/faisalabad/cuisine/tea-and-coffee). These are established brands or directories. Search volume and keyword difficulty were not verified.
 
-## Local business details
+| Page | Topic to evaluate | Intent |
+| --- | --- | --- |
+| / | Coffee Club | Find the business |
+| /menu | Coffee menu and prices | Browse menu |
+| /coffee-pickup | Coffee pickup orders | Order for collection |
+| /book-a-table | Coffee Club table booking | Reserve a table |
 
-The existing address, phone and currency look like demo values. Confirm the real café details before adding location specific copy, local business markup or a Google Business Profile. A Business Profile requires an eligible real business.
+## Free ongoing work
 
-The broad search “coffee website” may refer to websites about coffee. Searches for the café name and genuine location are more closely related to this site's services. Rankings and indexing are decided by Google.
+- [x] Search Console ownership previously verified
+- [x] Previous sitemap submission accepted
+- [ ] Submit the updated sitemap after deployment and review its status
+- [ ] Inspect new URLs in Search Console and request indexing when quota permits
+- [ ] Confirm whether this is a real cafe or a demo
+- [ ] If real, confirm name, address, phone, hours and currency before targeting a city
+- [ ] If eligible, create or update the real Google Business Profile
+- [ ] Measure mobile performance with PageSpeed Insights and review real-user Core Web Vitals when available
+- [ ] Review Search Console queries, pages, clicks, impressions and CTR weekly
+- [ ] Improve pages based on actual queries and customer needs
+- [ ] Seek relevant genuine coverage and links where appropriate
+
+## Limitations
+
+No one can guarantee a first-page or first-position ranking. The current configured address, phone, email and currency appear to be sample values. Do not publish local business claims or create a business profile without confirmation. Google indexing and ranking are separate from technical implementation. Search Console metrics can be delayed or unavailable for low-traffic sites. No paid tools or link purchases are required.
+
+## Official references
+
+- https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
+- https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- https://web.dev/articles/vitals
