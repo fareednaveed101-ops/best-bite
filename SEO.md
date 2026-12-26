@@ -35,9 +35,10 @@ These are proposed topics. Search demand and difficulty have not been establishe
 ## Google and measurement
 
 - [x] Search Console ownership verified previously
-- [x] Sitemap submitted successfully before the demo update
+- [x] Updated sitemap submitted successfully after deployment
 - [ ] Submit the updated sitemap after deployment
-- [ ] Inspect newly added pages in Search Console and request indexing if available
+- [x] Inspect /about-the-demo in Search Console; it was not indexed yet
+- [ ] Request indexing for new pages when the daily quota permits (the request for /about-the-demo reached the quota)
 - [ ] Review indexing status after Google recrawls
 - [ ] Review Search Console queries, clicks, impressions, CTR and position weekly
 - [ ] Measure mobile performance again after changes
@@ -48,6 +49,10 @@ These are proposed topics. Search demand and difficulty have not been establishe
 On 25 December 2026, Google displayed Faisalabad, Pakistan for the browser. In two passes the site was not found in the first four result pages for coffee website, coffee Pakistan, coffee Faisalabad or coffee club Faisalabad. A query containing the full site domain returned the homepage and menu on page one. These observations are location- and time-dependent and do not establish a general rank.
 
 Previous mobile PageSpeed lab scores were 96 and 88. Results vary between runs. Real-user field data was unavailable. Subsequent decorative images were compressed.
+
+## Demo search baseline
+
+Two browser passes checked the available first and second result pages on 25 December 2026 for coffee shop website demo, coffee ordering website demo and coffee menu website demo. The domain was not found in the sampled results. The full-domain query returned the homepage and menu on page one. Google displayed Faisalabad, Pakistan for this browser. These observations are not a universal rank.
 
 ## Boundaries
 
