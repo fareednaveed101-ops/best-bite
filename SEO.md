@@ -16,7 +16,7 @@ All implementation uses existing hosting and free tools. No paid subscriptions o
 - [x] Robots instructions and sitemap location
 - [x] Structured data for website, menu and service breadcrumbs
 - [x] Social sharing metadata and favicon
-- [x] Optimized homepage hero image and lazy-loaded menu images
+- [x] Optimized homepage hero image, eager-loaded above-the-fold hero images and lazy-loaded menu images
 - [x] Missing page handling and /index.html redirect
 
 ## Ranking observations
@@ -48,12 +48,12 @@ Observed for coffee website: [Costa Coffee](https://www.costacoffee.pk/), [Coffe
 
 - [x] Search Console ownership previously verified
 - [x] Previous sitemap submission accepted
-- [ ] Submit the updated sitemap after deployment and review its status
-- [ ] Inspect new URLs in Search Console and request indexing when quota permits
+- [x] Submit the updated sitemap after deployment; Google confirmed submission
+- [ ] Inspect new URLs in Search Console and request indexing when quota permits (pickup request reached the daily quota)
 - [ ] Confirm whether this is a real cafe or a demo
 - [ ] If real, confirm name, address, phone, hours and currency before targeting a city
 - [ ] If eligible, create or update the real Google Business Profile
-- [ ] Measure mobile performance with PageSpeed Insights and review real-user Core Web Vitals when available
+- [x] Measure mobile performance with PageSpeed Insights; review real-user Core Web Vitals when available
 - [ ] Review Search Console queries, pages, clicks, impressions and CTR weekly
 - [ ] Improve pages based on actual queries and customer needs
 - [ ] Seek relevant genuine coverage and links where appropriate
