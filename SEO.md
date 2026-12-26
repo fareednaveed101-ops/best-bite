@@ -41,14 +41,14 @@ These are proposed topics. Search demand and difficulty have not been establishe
 - [ ] Request indexing for new pages when the daily quota permits (the request for /about-the-demo reached the quota)
 - [ ] Review indexing status after Google recrawls
 - [ ] Review Search Console queries, clicks, impressions, CTR and position weekly
-- [ ] Measure mobile performance again after changes
+- [x] Measure mobile performance after the demo update (one PageSpeed mobile lab run scored 99/100)
 - [ ] Improve useful content based on observed queries and user needs
 
 ## Previous baseline
 
 On 25 December 2026, Google displayed Faisalabad, Pakistan for the browser. In two passes the site was not found in the first four result pages for coffee website, coffee Pakistan, coffee Faisalabad or coffee club Faisalabad. A query containing the full site domain returned the homepage and menu on page one. These observations are location- and time-dependent and do not establish a general rank.
 
-Previous mobile PageSpeed lab scores were 96 and 88. Results vary between runs. Real-user field data was unavailable. Subsequent decorative images were compressed.
+Previous mobile PageSpeed lab scores were 96 and 88. After the demo update, a [mobile lab run](https://pagespeed.web.dev/analysis/https-coffeeclub-seven-vercel-app/688sochsx3ccaj6xmphff4?form_factor=mobile) scored 99. Results vary between runs. Real-user field data was unavailable. Decorative images were also compressed.
 
 ## Demo search baseline
 
