@@ -1,68 +1,59 @@
-# Coffee Club SEO work plan
+# Coffee Club Demo SEO
 
 Site: https://coffeeclub-seven.vercel.app/
-Review date: 25 December 2026
-All implementation uses existing hosting and free tools. No paid subscriptions or ads were purchased.
 
-## Completed implementation
+Coffee Club is a website demonstration. Its menu, location, hours, prices, orders and bookings are examples. The site remains indexable for the SEO experiment. No real local business is represented.
 
-- [x] Descriptive homepage title, description and main heading
-- [x] Render menu items in the initial HTML
-- [x] Separate crawlable /menu page with categories and prices
-- [x] Add /coffee-pickup and /book-a-table service guides
-- [x] Link the menu and service guides from the homepage
-- [x] Unique titles, descriptions and canonical URLs for service pages
-- [x] Sitemap includes all four public pages
-- [x] Robots instructions and sitemap location
-- [x] Structured data for website, menu and service breadcrumbs
-- [x] Social sharing metadata and favicon
-- [x] Optimized homepage hero image, eager-loaded above-the-fold hero images and lazy-loaded menu images
-- [x] Missing page handling and /index.html redirect
+## Implementation checklist
 
-## Ranking observations
+- [x] Define demo-focused page topics and search intent
+- [x] Add a clear demo notice and sample-data guidance
+- [x] Give each public page a distinct title and description
+- [x] Render menu content in initial HTML
+- [x] Add a page explaining the demo and its features
+- [x] Link related pages with crawlable HTML links
+- [x] Set canonical URLs and social sharing metadata
+- [x] Include public pages in the sitemap
+- [x] Provide crawler instructions in robots.txt
+- [x] Add appropriate website, menu and breadcrumb structured data
+- [x] Optimize images and use lazy loading below the fold
+- [x] Support mobile layouts and reduced motion
+- [x] Handle missing URLs and redirect /index.html
 
-Two browser passes on 25 December 2026. Google displayed Faisalabad, Pakistan as its IP location. Searches used English and the Pakistan country parameter. Results vary by location, time, device and Google layout. The review covers linked organic headings on the first four result pages; it does not establish a universal numerical rank.
+## Page topics
 
-| Query | Pass 1 | Pass 2 |
+| Page | Topic | Intent |
 | --- | --- | --- |
-| coffee website | Not found on pages 1–4 | Not found on pages 1–4 |
-| coffee Pakistan | Not found on pages 1–3; page 4 timed out | Not found on pages 1–4 |
-| coffee Faisalabad | Not found on pages 1–4 | Not found on pages 1–4 |
-| coffee club Faisalabad | Not found on pages 1–4 | Not found on pages 1–4 |
-| Coffee Club coffeeclub-seven.vercel.app | Homepage and menu on page 1 | Homepage and menu on page 1 |
+| / | Coffee Club coffee shop demo | Explore the demo |
+| /about-the-demo | Coffee shop website demo | Understand features |
+| /menu | Sample coffee menu | Browse example items |
+| /coffee-pickup | Coffee ordering demo | Explore the pickup flow |
+| /book-a-table | Table booking demo | Explore the reservation flow |
 
-The domain-containing query is a navigational check, not evidence of ranking for general coffee searches. Search results are not a substitute for Search Console performance data.
+These are proposed topics. Search demand and difficulty have not been established.
 
-## Search research and page mapping
+## Google and measurement
 
-Observed for coffee website: [Costa Coffee](https://www.costacoffee.pk/), [Coffee Bean Pakistan](https://www.coffeebean.pk/) and [Second Cup](https://secondcup.pk/). For coffee Faisalabad, results included [Tripadvisor](https://www.tripadvisor.com/Restaurants-g304030-c8-Faisalabad_Punjab_Province.html) and [Foodpanda](https://www.foodpanda.pk/city/faisalabad/cuisine/tea-and-coffee). These are established brands or directories. Search volume and keyword difficulty were not verified.
+- [x] Search Console ownership verified previously
+- [x] Sitemap submitted successfully before the demo update
+- [ ] Submit the updated sitemap after deployment
+- [ ] Inspect newly added pages in Search Console and request indexing if available
+- [ ] Review indexing status after Google recrawls
+- [ ] Review Search Console queries, clicks, impressions, CTR and position weekly
+- [ ] Measure mobile performance again after changes
+- [ ] Improve useful content based on observed queries and user needs
 
-| Page | Topic to evaluate | Intent |
-| --- | --- | --- |
-| / | Coffee Club | Find the business |
-| /menu | Coffee menu and prices | Browse menu |
-| /coffee-pickup | Coffee pickup orders | Order for collection |
-| /book-a-table | Coffee Club table booking | Reserve a table |
+## Previous baseline
 
-## Free ongoing work
+On 25 December 2026, Google displayed Faisalabad, Pakistan for the browser. In two passes the site was not found in the first four result pages for coffee website, coffee Pakistan, coffee Faisalabad or coffee club Faisalabad. A query containing the full site domain returned the homepage and menu on page one. These observations are location- and time-dependent and do not establish a general rank.
 
-- [x] Search Console ownership previously verified
-- [x] Previous sitemap submission accepted
-- [x] Submit the updated sitemap after deployment; Google confirmed submission
-- [ ] Inspect new URLs in Search Console and request indexing when quota permits (pickup request reached the daily quota)
-- [ ] Confirm whether this is a real cafe or a demo
-- [ ] If real, confirm name, address, phone, hours and currency before targeting a city
-- [ ] If eligible, create or update the real Google Business Profile
-- [x] Measure mobile performance with PageSpeed Insights; review real-user Core Web Vitals when available
-- [ ] Review Search Console queries, pages, clicks, impressions and CTR weekly
-- [ ] Improve pages based on actual queries and customer needs
-- [ ] Seek relevant genuine coverage and links where appropriate
+Previous mobile PageSpeed lab scores were 96 and 88. Results vary between runs. Real-user field data was unavailable. Subsequent decorative images were compressed.
 
-## Limitations
+## Boundaries
 
-No one can guarantee a first-page or first-position ranking. The current configured address, phone, email and currency appear to be sample values. Do not publish local business claims or create a business profile without confirmation. Google indexing and ranking are separate from technical implementation. Search Console metrics can be delayed or unavailable for low-traffic sites. No paid tools or link purchases are required.
+Do not create a Google Business Profile for this demo or invent local business details, reviews or backlinks. Relevant genuine coverage may be pursued if appropriate. No paid tools, ads or link purchases are required. Google decides whether and when to index and rank pages, and first-page placement cannot be guaranteed.
 
-## Official references
+## References
 
 - https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 - https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl

@@ -267,6 +267,12 @@ h3{font-weight:400;font-size:1.22rem;line-height:1.25;letter-spacing:-.01em}
 .band__head p{margin-top:.8rem;color:var(--cream-dim)}
 .menu-page-link{color:var(--honey);text-decoration:underline;text-underline-offset:.2em}
 .menu-page-link:hover{color:var(--cream)}
+.demo-notice{
+  padding:.65rem clamp(1.15rem,5vw,3.5rem);
+  background:var(--roast-2);color:var(--cream-dim);
+  font-size:.9rem;line-height:1.5;border-bottom:1px solid var(--line)
+}
+.demo-notice a{color:var(--honey);text-decoration:underline;text-underline-offset:.2em}
 .menu-index{display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;margin:1.5rem 0 2.5rem}
 .menu-section{margin:2.5rem 0}
 .menu-section{scroll-margin-top:5.5rem}
